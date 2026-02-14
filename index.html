@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora ISR 2025</title>
+</head>
+<body>
+
+<script>
+
+    // Pedir sueldo mensual al usuario
+    let sueldoMensual = parseFloat(prompt("Ingrese su sueldo mensual en RD$:"));
+
+    // Validar que el usuario haya ingresado un número válido
+    if (isNaN(sueldoMensual) || sueldoMensual <= 0) {
+        alert("Por favor, ingrese un sueldo válido.");
+    } else {
+
+        // Convertir a sueldo anual
+        let sueldoAnual = sueldoMensual * 12;
+        let impuestoAnual = 0;
+
+        // Aplicar escala ISR 2025
+        if (sueldoAnual <= 416220) {
+            impuestoAnual = 0;
+        } 
+        else if (sueldoAnual <= 624329) {
+            let excedente = sueldoAnual - 416220;
+            impuestoAnual = excedente * 0.15;
+        } 
+        else if (sueldoAnual <= 867123) {
+            let excedente = sueldoAnual - 624329;
+            impuestoAnual = 31216 + (excedente * 0.20);
+        } 
+        else {
+            let excedente = sueldoAnual - 867123;
+            impuestoAnual = 79776 + (excedente * 0.25);
+        }
+
+        // Calcular impuesto mensual
+        let impuestoMensual = impuestoAnual / 12;
+
+        // Mostrar resultado en alerta
+        alert(
+            "===== RESULTADO =====\n\n" +
+            "Sueldo Anual: RD$" + sueldoAnual.toFixed(2) + "\n" +
+            "ISR Anual: RD$" + impuestoAnual.toFixed(2) + "\n" +
+            "ISR Mensual: RD$" + impuestoMensual.toFixed(2)
+        );
+    }
+
+</script>
+
+</body>
+</html>
